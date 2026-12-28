@@ -383,7 +383,7 @@ function render() {
   }
   if (state.page === "admin" && !state.isAdmin) state.page = "home";
   showApp();
-  const pages = { home: homePage, history: historyPage, fund: fundPage,${renderUserDepositDetails(state.profile)}
+  const pages = { home: homePage, history: historyPage, fund: fundPage,
  rewards: rewardsPage, profile: profilePage, admin: adminPage };
   root.innerHTML = state.loading
     ? `<div class="loading-state" role="status">Loading your account securely…</div>`
