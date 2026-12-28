@@ -445,7 +445,7 @@ async function loadAccount() {
 
 async function loadAdminData() {
   const [users, wallets, transactions, audit] = await Promise.all([
-    restFetch("profiles?select=id,email,display_name,deposit_details,status,created_at&order=created_at.desc&limit=500"),
+    restFetch("profiles?select=id,email,display_name,status,created_at&order=created_at.desc&limit=500"),
     restFetch("wallets?select=user_id,balance,cashback,currency"),
     restFetch("transactions?select=id,user_id,kind,amount,currency,details,status,created_at,reviewed_at,reviewed_by&order=created_at.desc&limit=500"),
     restFetch("audit_log?select=id,actor_id,action,target_user_id,transaction_id,details,created_at&order=created_at.desc&limit=200"),
