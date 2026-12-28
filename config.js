@@ -1,4 +1,4 @@
 window.AURUM_CONFIG = {
-  supabaseUrl: "https://rjndnanoybbywqxobghi.supabase.co",
-  anonKey: "sb_publishable_PfkvrGHM4skuJucSCXA3Mg_xfCPxTU3",
+  supabaseUrl: "https://rjndnanoybbywquobqhi.supabase.co/rest/v1/",
+  anonKey: "sb_publishable_PfkvrGHM4sku3ucSCXA3Mg_xfCPxTU3",
 };
