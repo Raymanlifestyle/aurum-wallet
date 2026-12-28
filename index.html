@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111719">
+    <meta name="description" content="Aurum is a modern digital wallet dashboard concept.">
+    <title>Aurum — Digital wallet</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#" aria-label="Aurum home" id="brand">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 3 34 8v10c0 9-5.5 15-14 19C11.5 33 6 27 6 18V8l14-5Z"/><path class="shield-check" d="m13.5 19.5 4.2 4.2 9-9"/></svg></span>
+          <span class="brand-name">aurum<span>.</span></span>
+        </a>
+        <div class="side-label">WORKSPACE</div>
+        <nav class="side-nav" id="side-nav"></nav>
+        <div class="sidebar-bottom">
+          <div class="help-card">
+            <span class="help-icon">✳</span>
+            <strong>Need a hand?</strong>
+            <span>Our team is here for you.</span>
+            <button class="text-button" data-action="support">Get support <span aria-hidden="true">↗</span></button>
+          </div>
+          <button class="profile-mini" data-page="profile">
+            <span class="avatar">AM</span>
+            <span class="profile-mini-copy"><strong>Alex Morgan</strong><small>Personal account</small></span>
+            <span class="more-dots" aria-hidden="true">···</span>
+          </button>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="topbar">
+          <div class="mobile-brand">
+            <span class="brand-mark small" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 3 34 8v10c0 9-5.5 15-14 19C11.5 33 6 27 6 18V8l14-5Z"/><path class="shield-check" d="m13.5 19.5 4.2 4.2 9-9"/></svg></span>
+            <strong>aurum<span>.</span></strong>
+          </div>
+          <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><strong id="current-page-label">Overview</strong></div>
+          <div class="topbar-actions">
+            <button class="icon-button notification-button" aria-label="Notifications" data-action="notifications"><span class="bell">♧</span><i></i></button>
+            <span class="topbar-divider"></span>
+            <button class="top-user" data-page="profile"><span class="avatar small-avatar">AM</span><span>Alex Morgan</span><span class="chevron">⌄</span></button>
+          </div>
+        </header>
+        <main id="main-content" tabindex="-1"></main>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation"></nav>
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+    <div class="modal-layer" id="modal-layer" hidden></div>
+    <div class="ticker" aria-label="Market updates">
+      <span class="ticker-dot"></span><span>MARKET PULSE</span>
+      <span class="ticker-item">BTC <b>$67,428.20</b> <em>+2.41%</em></span>
+      <span class="ticker-item">ETH <b>$3,521.64</b> <em>+1.82%</em></span>
+      <span class="ticker-item">SOL <b>$184.92</b> <em>+4.08%</em></span>
+      <span class="ticker-note">Market data shown for illustration</span>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
