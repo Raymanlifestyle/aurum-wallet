@@ -450,7 +450,6 @@ async function loadAdminData() {
     restFetch("transactions?select=id,user_id,kind,amount,currency,details,status,created_at,reviewed_at,reviewed_by&order=created_at.desc&limit=500"),
     restFetch("audit_log?select=id,actor_id,action,target_user_id,transaction_id,details,created_at&order=created_at.desc&limit=200"),
   ]);
-  ${renderAdminDepositEditor(user)}
   state.users = users || [];
   state.wallets = wallets || [];
   state.allTransactions = transactions || [];
