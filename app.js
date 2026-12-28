@@ -383,7 +383,8 @@ function render() {
   }
   if (state.page === "admin" && !state.isAdmin) state.page = "home";
   showApp();
-  const pages = { home: homePage, history: historyPage, fund: fundPage, rewards: rewardsPage, profile: profilePage, admin: adminPage };
+  const pages = { home: homePage, history: historyPage, fund: fundPage,${renderUserDepositDetails(state.profile)}
+ rewards: rewardsPage, profile: profilePage, admin: adminPage };
   root.innerHTML = state.loading
     ? `<div class="loading-state" role="status">Loading your account securely…</div>`
     : state.pageError
@@ -397,7 +398,6 @@ function render() {
       + (state.isAdmin ? `<button class="nav-link ${state.page === "admin" ? "active" : ""}" data-page="admin"><span class="nav-icon" aria-hidden="true">⚙</span><span class="nav-caption">Admin</span></button>` : "");
   }
 }
-
 async function loadAccount() {
   state.loading = true;
   state.pageError = "";
@@ -445,11 +445,12 @@ async function loadAccount() {
 
 async function loadAdminData() {
   const [users, wallets, transactions, audit] = await Promise.all([
-    restFetch("profiles?select=id,email,display_name,status,created_at&order=created_at.desc&limit=500"),
+    restFetch("profiles?select=id,email,display_name,deposit_details,status,created_at&order=created_at.desc&limit=500"),
     restFetch("wallets?select=user_id,balance,cashback,currency"),
     restFetch("transactions?select=id,user_id,kind,amount,currency,details,status,created_at,reviewed_at,reviewed_by&order=created_at.desc&limit=500"),
     restFetch("audit_log?select=id,actor_id,action,target_user_id,transaction_id,details,created_at&order=created_at.desc&limit=200"),
   ]);
+  ${renderAdminDepositEditor(user)}
   state.users = users || [];
   state.wallets = wallets || [];
   state.allTransactions = transactions || [];
